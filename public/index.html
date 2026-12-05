@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Number One — number theory for any integer</title>
+    <meta
+      name="description"
+      content="Analyse any integer: primality, factorisation, divisors, perfect numbers, Fibonacci, squares and base representations."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">1</span>
+          <span class="brand-name">Number One</span>
+        </a>
+        <nav aria-label="Primary">
+          <a href="/api/meta">API</a>
+          <a href="https://github.com/ahibali-codes/number-1">Source</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section class="hero">
+        <h1>Everything about any number</h1>
+        <p class="lede">
+          Enter an integer to see its prime factorisation, divisors, classification,
+          and representations. Exact arithmetic across JavaScript’s full safe-integer range.
+        </p>
+
+        <form id="analyze-form" class="search" novalidate>
+          <label class="visually-hidden" for="number-input">Integer to analyse</label>
+          <input
+            id="number-input"
+            name="n"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Try 28, 97 or 2026"
+            aria-describedby="form-hint"
+            value="28"
+          />
+          <button type="submit">Analyse</button>
+        </form>
+        <p id="form-hint" class="hint">
+          Integers only, from −9,007,199,254,740,991 to 9,007,199,254,740,991.
+        </p>
+
+        <div class="examples" role="group" aria-label="Example numbers">
+          <button type="button" class="chip" data-example="28">28</button>
+          <button type="button" class="chip" data-example="97">97</button>
+          <button type="button" class="chip" data-example="360">360</button>
+          <button type="button" class="chip" data-example="1729">1729</button>
+          <button type="button" class="chip" data-example="2026">2026</button>
+        </div>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section id="results" class="results" hidden aria-label="Analysis results">
+        <div class="verdict">
+          <p id="verdict-number" class="verdict-number"></p>
+          <p id="verdict-text" class="verdict-text"></p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <h2>Properties</h2>
+            <dl id="properties" class="facts"></dl>
+          </article>
+
+          <article class="card">
+            <h2>Factorisation</h2>
+            <p id="factorization" class="factorization"></p>
+            <dl id="divisors" class="facts"></dl>
+          </article>
+
+          <article class="card">
+            <h2>Digits</h2>
+            <dl id="digit-facts" class="facts"></dl>
+          </article>
+
+          <article class="card">
+            <h2>Representations</h2>
+            <dl id="representations" class="facts facts--mono"></dl>
+          </article>
+        </div>
+      </section>
+
+      <noscript>
+        <p class="status">
+          This page needs JavaScript. The API still works without it:
+          <code>/api/analyze?n=28</code>
+        </p>
+      </noscript>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          Built with zero runtime dependencies.
+          <a href="/api/meta">API documentation</a> ·
+          <a href="https://github.com/ahibali-codes/number-1">GitHub</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

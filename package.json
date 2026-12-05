@@ -1,0 +1,33 @@
+{
+  "name": "number-1",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Number theory for any integer in JavaScript’s safe range. Zero runtime dependencies.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test",
+    "test:watch": "node --test --watch",
+    "check": "node --test"
+  },
+  "license": "MIT",
+  "keywords": [
+    "number-theory",
+    "primes",
+    "factorization",
+    "api",
+    "vercel"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahibali-codes/number-1.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ahibali-codes/number-1/issues"
+  },
+  "homepage": "https://github.com/ahibali-codes/number-1#readme"
+}
