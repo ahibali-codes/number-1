@@ -17,6 +17,7 @@ jobs:
   test:
     name: Test (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
@@ -37,3 +38,19 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+      - name: Smoke-test the server
+        run: |
+          npm start &
+          server_pid=$!
+          trap 'kill $server_pid 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3000/api/health > /dev/null; then
+              break
+            fi
+            sleep 0.5
+          done
+          curl --fail --silent http://127.0.0.1:3000/api/health
+          curl --fail --silent 'http://127.0.0.1:3000/api/analyze?n=28' | grep --quiet '"perfect"'
+          curl --fail --silent http://127.0.0.1:3000/ | grep --quiet 'Number One'
+          echo "Smoke tests passed."

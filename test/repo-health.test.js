@@ -41,8 +41,14 @@ describe('README.md', () => {
     );
   });
 
-  test('documents setup, requirements and license', () => {
-    for (const heading of ['## Requirements', '## Setup', '## License']) {
+  test('documents requirements, setup, API and license', () => {
+    for (const heading of [
+      '## Requirements',
+      '## Getting started',
+      '## API',
+      '## Testing',
+      '## License',
+    ]) {
       assert.ok(readme.includes(heading), `README.md is missing "${heading}"`);
     }
   });
