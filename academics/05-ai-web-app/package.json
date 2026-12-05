@@ -1,0 +1,14 @@
+{
+  "name": "smart-study-planner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Academic project: an explainable study planner that ranks tasks and packs them into sessions.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "license": "MIT"
+}
