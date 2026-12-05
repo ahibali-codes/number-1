@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Study Planner</title>
+    <meta
+      name="description"
+      content="A study planner that ranks tasks by urgency and effort, then packs them into realistic study sessions."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="header">
+      <div class="wrap header-row">
+        <h1 class="brand">Smart Study Planner</h1>
+        <p class="header-note">Ranked by urgency · effort · priority</p>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section class="card">
+        <h2 class="card-title">Add a task</h2>
+        <form id="task-form" novalidate>
+          <div class="grid">
+            <div class="field field-wide">
+              <label for="title">Task</label>
+              <input id="title" type="text" maxlength="80" placeholder="e.g. Finish physics lab report" />
+              <p class="err" id="title-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="minutes">Estimated minutes</label>
+              <input id="minutes" type="text" inputmode="numeric" placeholder="60" />
+              <p class="err" id="minutes-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="priority">Priority</label>
+              <select id="priority">
+                <option value="high">High</option>
+                <option value="medium" selected>Medium</option>
+                <option value="low">Low</option>
+              </select>
+              <p class="err" id="priority-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="deadline">Deadline</label>
+              <input id="deadline" type="date" />
+              <p class="err" id="deadline-error" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn primary">Add task</button>
+            <button type="button" class="btn ghost" id="clear-all">Clear all</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="stats" id="stats" aria-live="polite"></section>
+
+      <section class="card">
+        <h2 class="card-title">Study plan</h2>
+        <p class="hint">Tasks are packed into sessions of <span id="session-length">60</span> minutes, most urgent first.</p>
+        <div id="plan"></div>
+        <p class="empty" id="empty">No tasks yet. Add one above to generate a plan.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p>Decision logic is deterministic and explainable — no external AI call.</p>
+      </div>
+    </footer>
+  </body>
+</html>
