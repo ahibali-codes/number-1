@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spendly — expense tracker</title>
+    <meta name="description" content="A fast, private expense tracker. Your data stays in your browser." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="header">
+      <div class="wrap header-row">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">₹</span>
+          <span>Spendly</span>
+        </a>
+        <div class="header-actions">
+          <button type="button" id="export-csv" class="btn btn-ghost">Export CSV</button>
+          <button type="button" id="open-budget" class="btn btn-ghost">Budget</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <p id="storage-note" class="storage-note" hidden></p>
+
+      <section class="month-bar" aria-label="Month selector">
+        <button type="button" id="prev-month" class="icon-btn" aria-label="Previous month">‹</button>
+        <div class="month-display">
+          <h1 id="month-label">—</h1>
+          <p id="month-summary" class="month-summary"></p>
+        </div>
+        <button type="button" id="next-month" class="icon-btn" aria-label="Next month">›</button>
+      </section>
+
+      <section id="budget-panel" class="budget" hidden aria-label="Budget">
+        <div class="budget-top">
+          <span id="budget-label">No budget set</span>
+          <span id="budget-percent" class="budget-percent"></span>
+        </div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budget-bar-wrap">
+          <div id="budget-bar" class="bar-fill"></div>
+        </div>
+        <p id="budget-remaining" class="budget-remaining"></p>
+      </section>
+
+      <div class="columns">
+        <section class="card" aria-labelledby="add-heading">
+          <h2 id="add-heading" class="card-title">Add expense</h2>
+          <form id="expense-form" novalidate>
+            <div class="field">
+              <label for="amount">Amount</label>
+              <input id="amount" name="amount" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+              <p class="error" id="amount-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category"></select>
+              <p class="error" id="category-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" />
+              <p class="error" id="date-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="note">Note <span class="muted">(optional)</span></label>
+              <input id="note" name="note" type="text" maxlength="200" placeholder="What was it for?" autocomplete="off" />
+              <p class="error" id="note-error" role="alert"></p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submit-btn">Add expense</button>
+              <button type="button" class="btn btn-ghost" id="cancel-edit" hidden>Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="list-heading">
+          <div class="card-head">
+            <h2 id="list-heading" class="card-title">Expenses</h2>
+            <span id="count-badge" class="badge">0</span>
+          </div>
+          <ul id="expense-list" class="expense-list"></ul>
+          <p id="empty-state" class="empty">No expenses this month. Add your first one on the left.</p>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="cat-heading">
+        <h2 id="cat-heading" class="card-title">Spending by category</h2>
+        <ul id="category-chart" class="chart"></ul>
+        <p id="chart-empty" class="empty">Nothing to show yet.</p>
+      </section>
+    </main>
+
+    <dialog id="budget-dialog" class="dialog">
+      <form method="dialog" id="budget-form">
+        <h2>Monthly budget</h2>
+        <p class="muted">Set an overall monthly budget. Leave empty to remove it.</p>
+        <label for="budget-input">Budget amount</label>
+        <input id="budget-input" type="text" inputmode="decimal" placeholder="e.g. 15000" />
+        <p class="error" id="budget-error" role="alert"></p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" value="save">Save</button>
+          <button type="button" class="btn btn-ghost" id="budget-cancel">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p>Spendly — your data never leaves this browser. <a href="https://github.com/ahibali-codes/number-1/tree/main/spendly">Source</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
