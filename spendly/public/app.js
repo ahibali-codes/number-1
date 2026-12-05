@@ -18,8 +18,8 @@ import {
   monthsWithData,
   toCSV,
   monthKey,
-} from '../src/store.js';
-import { load, save, isPersistent } from '../src/storage.js';
+} from './lib/store.js';
+import { load, save, isPersistent } from './lib/storage.js';
 
 const $ = (id) => document.getElementById(id);
 

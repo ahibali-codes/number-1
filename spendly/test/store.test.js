@@ -17,7 +17,7 @@ import {
   migrateState,
   toCents,
   MAX_AMOUNT,
-} from '../src/store.js';
+} from '../public/lib/store.js';
 
 const valid = { amount: '12.50', category: 'Food', note: 'Lunch', date: '2026-03-04' };
 
