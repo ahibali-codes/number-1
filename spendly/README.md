@@ -45,21 +45,22 @@ Use `npm run dev` to restart on file changes.
 
 ```
 .
-├── public/          # The app — served as static files
+├── public/            # Everything deployed — served as static files
 │   ├── index.html
-│   ├── app.js       # UI controller (renders from state, textContent only)
-│   └── styles.css
-├── src/
-│   ├── store.js     # Pure logic: validation, totals, budgets, CSV
-│   └── storage.js   # localStorage with in-memory fallback
+│   ├── app.js         # UI controller (renders from state, textContent only)
+│   ├── styles.css
+│   └── lib/
+│       ├── store.js   # Pure logic: validation, totals, budgets, CSV
+│       └── storage.js # localStorage with in-memory fallback
 ├── test/
 │   ├── store.test.js  # 31 tests on the core logic
-│   └── ui.test.js     # 10 tests driving the UI through a DOM stub
-├── server.js        # Dev-only static server
-└── vercel.json      # Static hosting + security headers
+│   ├── ui.test.js     # 10 tests driving the UI through a DOM stub
+│   └── assets.test.js # 3 tests: every browser import resolves inside public/
+├── server.js          # Dev-only static server
+└── vercel.json        # Static hosting + security headers
 ```
 
-`store.js` is pure — no DOM, no clock, no storage — which is what makes it
+`public/lib/store.js` is pure — no DOM, no clock, no storage — which is what makes it
 exhaustively testable. The UI receives state and returns new state, so there is
 no synchronisation to get wrong.
 
@@ -71,11 +72,16 @@ Tests use Node's built-in runner; there is nothing to install.
 npm test
 ```
 
-**41 tests** covering: amount/category/date validation (including leap years and
+**44 tests** covering: amount/category/date validation (including leap years and
 impossible dates), cent-accurate float handling, id stability after deletes,
 month filtering and totals, category grouping, budget maths (including a zero
 budget), CSV escaping, repair of corrupt stored data, and the full UI flow —
 add, edit, delete, budget, chart, month switches, and XSS-safe rendering.
+
+`assets.test.js` guards the deploy boundary: only `public/` ships, so it walks
+the module graph from `public/app.js` and fails if any import resolves outside
+that directory or to a missing file. This catches the class of bug where unit
+tests pass but the deployed page is blank.
 
 ## Privacy
 
